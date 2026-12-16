@@ -1,10 +1,10 @@
 # Generated output
 
-These files are a full offline snapshot generated from the 1.0.193 managed
+These files are a full offline snapshot generated from the 1.0.194 managed
 assemblies (Mono, pointer size 4). They document the exact output format and
 serve as a compilable example.
 
-The snapshot contains 1575 classes, 20,993 fields, 19,336 methods, and 12,587
+The snapshot contains 1767 classes, 25,264 fields, 21,600 methods, and 14,253
 string literals. Because it was produced with `--image-dir`, module bases are PE
 preferred bases rather than live process addresses, and method runtime addresses
 are omitted. Field offsets and method RVAs are complete for this build.
