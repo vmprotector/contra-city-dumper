@@ -1,7 +1,7 @@
 # Contra City SDK Dumper
 
 Standalone Windows offset and metadata dumper for the Contra City Unity client,
-builds **1.0.187 - 1.0.196**. It attaches to a running `ContraCity.exe`, locates
+builds **1.0.187 - 1.0.197**. It attaches to a running `ContraCity.exe`, locates
 the Mono runtime image and the managed assemblies mapped by the game, parses the
 CLR metadata, and writes a C++ SDK header plus a hierarchical JSON database.
 
@@ -44,7 +44,7 @@ CMake.
 - CMake 3.20 or newer.
 - Administrator privileges when the game runs elevated or is protected by the
   system. `OpenProcess` returns `ACCESS_DENIED` otherwise.
-- A Contra City client that ships Mono. Builds 1.0.187-1.0.196 use Unity 5.6
+- A Contra City client that ships Mono. Builds 1.0.187-1.0.197 use Unity 5.6
   with `ContraCity_Data\Mono\mono.dll` and `Assembly-CSharp.dll`.
 
 The game itself is 32-bit. An x64 dumper can read a 32-bit process, so either
@@ -162,7 +162,7 @@ output/
 namespace ContraCity::SDK {
 
 inline constexpr std::uint32_t kPointerSize = 4u;
-inline constexpr char kBuildVersion[] = "1.0.196";
+inline constexpr char kBuildVersion[] = "1.0.197";
 
 namespace Modules {
 inline constexpr std::uintptr_t Assembly_CSharp = 0x00400000ull;  // preferred base
@@ -198,7 +198,7 @@ the class vtable data block.
   "target": {
     "process": "offline",
     "pid": 0,
-    "build": "1.0.196",
+    "build": "1.0.197",
     "mode": "offline",
     "pointerSize": 4
   },
@@ -213,11 +213,11 @@ the class vtable data block.
       "runtime": "mono",
       "base": "0x400000",
       "baseKind": "preferred",
-      "size": 6414336,
+      "size": 6447104,
       "layout": "file",
       "assembly": "Assembly-CSharp",
       "assemblyVersion": "1.0.0.0",
-      "classCount": 1442,
+      "classCount": 1449,
       "classes": [
         {
           "name": "PlayerManager",
@@ -266,16 +266,16 @@ the class vtable data block.
   ],
   "stats": {
     "modules": 32,
-    "classes": 1780,
-    "fields": 25516,
-    "methods": 21751,
-    "strings": 14373
+    "classes": 1787,
+    "fields": 25671,
+    "methods": 21869,
+    "strings": 14514
   }
 }
 ```
 
 `ContraCity_SDK.hpp` and `ContraCity_SDK.json` in `output/` are a full offline
-1.0.196 snapshot: 1780 classes, 25,516 fields, 21,751 methods, and 14,373 string
+1.0.197 snapshot: 1787 classes, 25,671 fields, 21,869 methods, and 14,514 string
 literals. Module bases are preferred bases and runtime addresses are omitted;
 run the dumper against a logged-in client to add them. See `output/README.md`.
 
@@ -306,7 +306,7 @@ process memory:
    against the `#US` heap, and record the usage path.
 
 The layout implementation was checked against runtime
-`mono_field_get_offset` values on 1.0.196. Key examples:
+`mono_field_get_offset` values on 1.0.197. Key examples:
 
 | Class | Field | Offset |
 |---|---|---:|
@@ -344,7 +344,7 @@ dumper deliberately stays read-only.
 
 ## Mono and IL2CPP
 
-Contra City 1.0.187-1.0.196 is Mono. The tool resolves `GameAssembly.dll` and
+Contra City 1.0.187-1.0.197 is Mono. The tool resolves `GameAssembly.dll` and
 `UnityPlayer.dll` when present, and for `GameAssembly.dll` it reads the export
 table and records `il2cpp_*` exports. Full IL2CPP metadata parsing is not
 implemented, because these builds do not ship the corresponding
